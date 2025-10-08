@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.text.Font?>
+
+<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="450.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cda.library.controller.EditClientController">
+   <children>
+      <Label layoutX="240.0" layoutY="24.0" text="Edit Client">
+         <font>
+            <Font size="26.0" />
+         </font>
+      </Label>
+      <Label alignment="TOP_LEFT" layoutX="26.0" layoutY="70.0" text="Prénom">
+         <opaqueInsets>
+            <Insets left="25.0" />
+         </opaqueInsets>
+      </Label>
+      <TextField fx:id="inputFirstname" layoutX="26.0" layoutY="94.0" prefHeight="26.0" prefWidth="533.0" promptText="Prénom du client" />
+      <Label alignment="TOP_LEFT" layoutX="26.0" layoutY="135.0" text="Nom">
+         <opaqueInsets>
+            <Insets left="25.0" />
+         </opaqueInsets>
+      </Label>
+      <TextField fx:id="inputLastname" layoutX="26.0" layoutY="159.0" prefHeight="26.0" prefWidth="533.0" promptText="Nom du client" />
+      <Label alignment="TOP_LEFT" layoutX="26.0" layoutY="200.0" text="Email">
+         <opaqueInsets>
+            <Insets left="25.0" />
+         </opaqueInsets>
+      </Label>
+      <TextField fx:id="inputEmail" layoutX="26.0" layoutY="224.0" prefHeight="26.0" prefWidth="533.0" promptText="Email du client" />
+      <Label alignment="TOP_LEFT" layoutX="26.0" layoutY="265.0" text="Téléphone">
+         <opaqueInsets>
+            <Insets left="25.0" />
+         </opaqueInsets>
+      </Label>
+      <TextField fx:id="inputPhone" layoutX="26.0" layoutY="289.0" prefHeight="26.0" prefWidth="533.0" promptText="Téléphone du client" />
+      <Label alignment="TOP_LEFT" layoutX="26.0" layoutY="330.0" text="Date de création">
+         <opaqueInsets>
+            <Insets left="25.0" />
+         </opaqueInsets>
+      </Label>
+      <DatePicker fx:id="inputCreatedAt" layoutX="26.0" layoutY="354.0" prefHeight="26.0" prefWidth="533.0" promptText="Sélectionner la date" />
+      <Button layoutX="30.0" layoutY="400.0" mnemonicParsing="false" onAction="#submit" prefHeight="26.0" prefWidth="260.0" text="Modifier" />
+      <Button layoutX="310.0" layoutY="400.0" mnemonicParsing="false" onAction="#goBack" prefHeight="26.0" prefWidth="260.0" text="Retour" />
+   </children>
+</Pane>
+

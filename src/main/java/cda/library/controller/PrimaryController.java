@@ -21,4 +21,9 @@ public class PrimaryController {
     private void switchToEditors() throws IOException {
         App.setRoot("editors");
     }
+
+    @FXML
+    private void switchToClients() throws IOException {
+        App.setRoot("clients");
+    }
 }

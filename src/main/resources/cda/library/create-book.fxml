@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.text.Font?>
+
+<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cda.library.controller.CreateBookController">
+   <children>
+      <TextField fx:id="inputTitle" layoutX="26.0" layoutY="84.0" prefHeight="26.0" prefWidth="533.0" promptText="Titre" />
+      <Label alignment="TOP_LEFT" layoutX="26.0" layoutY="55.0" text="Titre">
+         <opaqueInsets>
+            <Insets left="25.0" />
+         </opaqueInsets>
+      </Label>
+      <Label layoutX="228.0" layoutY="24.0" text="Create book">
+         <font>
+            <Font size="26.0" />
+         </font>
+      </Label>
+      <Label alignment="TOP_LEFT" layoutX="26.0" layoutY="125.0" text="Date de sortie">
+         <opaqueInsets>
+            <Insets left="25.0" />
+         </opaqueInsets>
+      </Label>
+      <DatePicker fx:id="inputReleaseDate" layoutX="26.0" layoutY="153.0" prefHeight="26.0" prefWidth="533.0" promptText="Selectionner la date de sortie" />
+      <Label alignment="TOP_LEFT" layoutX="26.0" layoutY="192.0" text="Auteur">
+         <opaqueInsets>
+            <Insets left="25.0" />
+         </opaqueInsets>
+      </Label>
+      <ComboBox fx:id="inputAuthor" layoutX="26.0" layoutY="216.0" prefHeight="26.0" prefWidth="533.0" promptText="Sélectionner un auteur" />
+      <Label alignment="TOP_LEFT" layoutX="26.0" layoutY="250.0" text="Éditeur">
+         <opaqueInsets>
+            <Insets left="25.0" />
+         </opaqueInsets>
+      </Label>
+      <ComboBox fx:id="inputEditor" layoutX="26.0" layoutY="274.0" prefHeight="26.0" prefWidth="533.0" promptText="Sélectionner un éditeur" />
+      <CheckBox fx:id="inputIsAvailable" layoutX="26.0" layoutY="310.0" text="Disponible" />
+      <Button layoutX="30.0" layoutY="350.0" mnemonicParsing="false" onAction="#submit" prefHeight="26.0" prefWidth="260.0" text="Créer Livre" />
+      <Button layoutX="310.0" layoutY="350.0" mnemonicParsing="false" onAction="#goBack" prefHeight="26.0" prefWidth="260.0" text="Retour" />
+   </children>
+</Pane>
+

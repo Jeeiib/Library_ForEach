@@ -128,5 +128,9 @@ public class CreateBookController {
     private void goBack() throws IOException {
         App.setRoot("books");
     }
-}
 
+    @FXML
+    private void toggleTheme() {
+        App.toggleTheme();
+    }
+}

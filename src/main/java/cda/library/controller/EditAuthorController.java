@@ -10,11 +10,6 @@ import javafx.beans.property.SimpleObjectProperty;
 import cda.library.dao.AuthorDAO;
 import cda.library.App;
 import java.io.IOException;
-import javafx.scene.Node;
-import javafx.stage.Stage;
-import javafx.scene.Scene;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
 
 public class EditAuthorController {
 
@@ -34,12 +29,7 @@ public class EditAuthorController {
     
         @FXML
         void goBack(ActionEvent event) throws IOException {
-            FXMLLoader loader = new FXMLLoader(App.class.getResource("/cda/library/authors.fxml"));
-            Parent parent = loader.load();
-            Node node = (Node) event.getSource();
-            Stage stage = (Stage) node.getScene().getWindow();
-            stage.setScene(new Scene(parent));
-            stage.show();
+            App.setRoot("authors");
         }
     
         @FXML
@@ -49,13 +39,8 @@ public class EditAuthorController {
             newAuthor.setLastname(inputLastName.getText());
             newAuthor.setBorn_at(inputBornAt.getValue());
             authorDAO.updateAuthor(author.get());
-            
-            FXMLLoader loader = new FXMLLoader(App.class.getResource("/cda/library/authors.fxml"));
-            Parent parent = loader.load();
-            Node node = (Node) event.getSource();
-            Stage stage = (Stage) node.getScene().getWindow();
-            stage.setScene(new Scene(parent));
-            stage.show();
+
+            App.setRoot("authors");
         }
 
         @FXML
@@ -72,5 +57,10 @@ public class EditAuthorController {
 
     public void setAuthor(Author author){
         this.author.set(author);
+    }
+
+    @FXML
+    private void toggleTheme() {
+        App.toggleTheme();
     }
 }

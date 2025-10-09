@@ -4,31 +4,41 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
-<?import javafx.scene.layout.Pane?>
-<?import javafx.scene.text.Font?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.geometry.Insets?>
 
-<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cda.library.controller.EditorController"> 
-   <children>
-      <Label layoutX="270.0" layoutY="29.0" text="Éditeurs">
-         <font>
-            <Font size="16.0" />
-         </font>
-      </Label>
-      <TableView fx:id="editorsTable" layoutX="6.0" layoutY="73.0" prefHeight="315.0" prefWidth="587.0">
-        <columns>
-          <TableColumn fx:id="colId" editable="false" prefWidth="50.0" text="ID" />
-          <TableColumn fx:id="colLabel" editable="false" prefWidth="200.0" text="Label" />
-          <TableColumn fx:id="colCreatedAt" editable="false" prefWidth="150.0" text="Date de création" />
-          <TableColumn fx:id="colActions" prefWidth="150.0" text="Actions" />
-        </columns>
-         <columnResizePolicy>
-            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
-         </columnResizePolicy>
-      </TableView>
-      <Button fx:id="addEditorButton" layoutX="464.0" layoutY="24.0" mnemonicParsing="false" onAction="#switchToCreate" prefHeight="30.0" prefWidth="108.0" style="-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-font-size: 14px;" text="New Editor">
-         <font>
-            <Font size="31.0" />
-         </font></Button>
-      <Button layoutX="10.0" layoutY="24.0" mnemonicParsing="false" onAction="#goBackToMenu" prefHeight="30.0" prefWidth="80.0" style="-fx-background-color: #757575; -fx-text-fill: white; -fx-font-size: 12px;" text="← Menu" />
-   </children>
-</Pane>
+<BorderPane prefHeight="600.0" prefWidth="900.0" styleClass="root-container" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cda.library.controller.EditorController">
+   <top>
+      <HBox alignment="CENTER_LEFT" styleClass="header-bar" spacing="20.0">
+         <children>
+            <Button onAction="#goBackToMenu" styleClass="button-secondary, button-small" text="← Menu" />
+            <Label text="Gestion des Éditeurs" styleClass="page-title" HBox.hgrow="ALWAYS" />
+            <Button onAction="#toggleTheme" styleClass="button-outline, button-small" text="🌓 Thème" />
+            <Button fx:id="addEditorButton" onAction="#switchToCreate" styleClass="button-success" text="+ Nouvel Éditeur" />
+         </children>
+      </HBox>
+   </top>
+
+   <center>
+      <VBox styleClass="content-container" VBox.vgrow="ALWAYS">
+         <children>
+            <TableView fx:id="editorsTable" VBox.vgrow="ALWAYS">
+              <columns>
+                <TableColumn fx:id="colId" editable="false" prefWidth="60.0" text="ID" />
+                <TableColumn fx:id="colLabel" editable="false" prefWidth="250.0" text="Nom de l'éditeur" />
+                <TableColumn fx:id="colCreatedAt" editable="false" prefWidth="180.0" text="Date de création" />
+                <TableColumn fx:id="colActions" prefWidth="180.0" text="Actions" />
+              </columns>
+               <columnResizePolicy>
+                  <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+               </columnResizePolicy>
+            </TableView>
+         </children>
+         <VBox.margin>
+            <Insets top="20.0" right="20.0" bottom="20.0" left="20.0" />
+         </VBox.margin>
+      </VBox>
+   </center>
+</BorderPane>

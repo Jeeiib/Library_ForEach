@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="550.0" prefWidth="700.0" styleClass="root-container" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cda.library.controller.CreateLoanController">
+   <top>
+      <HBox alignment="CENTER_LEFT" styleClass="header-bar" spacing="10.0">
+         <children>
+            <Label text="Créer un Emprunt" styleClass="page-title" />
+            <Button onAction="#toggleTheme" styleClass="button-outline, button-small" text="🌓 Thème" />
+         </children>
+      </HBox>
+   </top>
+
+   <center>
+      <VBox styleClass="content-container, form-container" VBox.vgrow="ALWAYS">
+         <children>
+            <VBox styleClass="form-field">
+               <children>
+                  <Label text="Client" styleClass="label-field" />
+                  <ComboBox fx:id="inputClient" promptText="Sélectionnez un client" maxWidth="Infinity" />
+               </children>
+            </VBox>
+
+            <VBox styleClass="form-field">
+               <children>
+                  <Label text="Livre" styleClass="label-field" />
+                  <ComboBox fx:id="inputBook" promptText="Sélectionnez un livre disponible" maxWidth="Infinity" />
+               </children>
+            </VBox>
+
+            <VBox styleClass="form-field">
+               <children>
+                  <Label text="Date d'emprunt" styleClass="label-field" />
+                  <DatePicker fx:id="inputBorrowedAt" promptText="Sélectionnez la date d'emprunt" maxWidth="Infinity" />
+               </children>
+            </VBox>
+
+            <VBox styleClass="form-field">
+               <children>
+                  <Label text="Date de retour prévue" styleClass="label-field" />
+                  <DatePicker fx:id="inputDueAt" promptText="Sélectionnez la date de retour prévue" maxWidth="Infinity" />
+               </children>
+            </VBox>
+
+            <HBox spacing="15.0" style="-fx-padding: 20px 0 0 0;">
+               <children>
+                  <Button onAction="#submit" styleClass="button-success" text="Créer l'emprunt" maxWidth="Infinity" HBox.hgrow="ALWAYS" />
+                  <Button onAction="#goBack" styleClass="button-outline" text="Annuler" prefWidth="150.0" />
+               </children>
+            </HBox>
+         </children>
+         <VBox.margin>
+            <Insets top="20.0" right="20.0" bottom="20.0" left="20.0" />
+         </VBox.margin>
+      </VBox>
+   </center>
+</BorderPane>

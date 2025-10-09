@@ -47,4 +47,9 @@ public class CreateEditorController {
     private void goBack() throws IOException {
         App.setRoot("editors");
     }
+
+    @FXML
+    private void toggleTheme() {
+        App.toggleTheme();
+    }
 }

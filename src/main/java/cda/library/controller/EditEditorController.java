@@ -10,11 +10,6 @@ import javafx.beans.property.SimpleObjectProperty;
 import cda.library.dao.EditorDAO;
 import cda.library.App;
 import java.io.IOException;
-import javafx.scene.Node;
-import javafx.stage.Stage;
-import javafx.scene.Scene;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
 
 public class EditEditorController {
 
@@ -29,12 +24,7 @@ public class EditEditorController {
 
     @FXML
     void goBack(ActionEvent event) throws IOException {
-        FXMLLoader loader = new FXMLLoader(App.class.getResource("/cda/library/editors.fxml"));
-        Parent parent = loader.load();
-        Node node = (Node) event.getSource();
-        Stage stage = (Stage) node.getScene().getWindow();
-        stage.setScene(new Scene(parent));
-        stage.show();
+        App.setRoot("editors");
     }
 
     @FXML
@@ -42,15 +32,10 @@ public class EditEditorController {
         Editor updatedEditor = editor.get();
         updatedEditor.setLabel(inputLabel.getText());
         updatedEditor.setCreated_at(inputCreatedAt.getValue());
-        
+
         editorDAO.updateEditor(editor.get());
-        
-        FXMLLoader loader = new FXMLLoader(App.class.getResource("/cda/library/editors.fxml"));
-        Parent parent = loader.load();
-        Node node = (Node) event.getSource();
-        Stage stage = (Stage) node.getScene().getWindow();
-        stage.setScene(new Scene(parent));
-        stage.show();
+
+        App.setRoot("editors");
     }
 
     @FXML
@@ -65,5 +50,10 @@ public class EditEditorController {
 
     public void setEditor(Editor editor){
         this.editor.set(editor);
+    }
+
+    @FXML
+    private void toggleTheme() {
+        App.toggleTheme();
     }
 }

@@ -39,7 +39,7 @@ public class BookController {
     private TableColumn<Book, LocalDate> colReleaseDate;
 
     @FXML
-    private TableColumn<Book, Boolean> colIsAvailable;
+    private TableColumn<Book, String> colIsAvailable;
 
     @FXML
     private TableColumn<Book, Integer> colAuthor;
@@ -64,8 +64,50 @@ public class BookController {
         
         colId.setCellValueFactory(cell -> new SimpleObjectProperty<Integer>(cell.getValue().getId()));
         colTitle.setCellValueFactory(cell -> new SimpleStringProperty(cell.getValue().getTitle()));
+        colTitle.setCellFactory(col -> new TableCell<Book, String>() {
+            @Override
+            protected void updateItem(String item, boolean empty) {
+                super.updateItem(item, empty);
+                if (empty || item == null) {
+                    setText(null);
+                    setTooltip(null);
+                } else {
+                    String full = item;
+                    String shown = full;
+                    if (cda.library.App.isSmall() && full.length() > 24) {
+                        shown = full.substring(0, 21) + "…";
+                    }
+                    setText(shown);
+                    if (!shown.equals(full)) {
+                        javafx.scene.control.Tooltip tip = new javafx.scene.control.Tooltip(full);
+                        setTooltip(tip);
+                    } else {
+                        setTooltip(null);
+                    }
+                }
+            }
+        });
         colReleaseDate.setCellValueFactory(cell -> new SimpleObjectProperty<LocalDate>(cell.getValue().getRelease_date()));
-        colIsAvailable.setCellValueFactory(cell -> new SimpleObjectProperty<Boolean>(cell.getValue().getIsAvailable()));
+        colIsAvailable.setCellValueFactory(cell -> new SimpleStringProperty(cell.getValue().getIsAvailable() ? "Oui" : "Non"));
+        // Badge style for availability
+        colIsAvailable.setCellFactory(col -> new TableCell<Book, String>() {
+            private final javafx.scene.control.Label badge = new javafx.scene.control.Label();
+            { badge.getStyleClass().add("badge"); }
+            @Override
+            protected void updateItem(String item, boolean empty) {
+                super.updateItem(item, empty);
+                if (empty) {
+                    setGraphic(null);
+                } else {
+                    Book b = getTableView().getItems().get(getIndex());
+                    boolean available = b.getIsAvailable();
+                    badge.setText(available ? "Disponible" : "Indisponible");
+                    badge.getStyleClass().removeAll("badge-success", "badge-danger");
+                    badge.getStyleClass().add(available ? "badge-success" : "badge-danger");
+                    setGraphic(badge);
+                }
+            }
+        });
         colAuthor.setCellValueFactory(cell -> new SimpleObjectProperty<Integer>(cell.getValue().getAuthor()));
         colEditor.setCellValueFactory(cell -> new SimpleObjectProperty<Integer>(cell.getValue().getEditor()));
 
@@ -74,19 +116,15 @@ public class BookController {
             private final Button buttonDelete = new Button("Delete");
             private final HBox box = new HBox(10, buttonEdit, buttonDelete);
             {
+                buttonEdit.getStyleClass().add("action-button");
+                buttonDelete.getStyleClass().addAll("action-button", "action-button-delete");
                 buttonEdit.setOnAction(event -> {
                     int index = getIndex();
                     Book bookToEdit = booksTable.getItems().get(index);
                     try {
-                         FXMLLoader loader = new FXMLLoader(App.class.getResource("/cda/library/edit-book.fxml"));
-                        Parent parent = loader.load();
-
+                        FXMLLoader loader = App.setRootWithController("edit-book");
                         EditBookController editBookController = loader.getController();
                         editBookController.setBook(bookToEdit);
-                        Node node = (Node) event.getSource();
-                        Stage stage = (Stage) node.getScene().getWindow();
-                        stage.setScene(new Scene(parent));
-                        stage.show();
                     } catch (IOException e) {
                         System.out.println(e.getCause());
                         System.err.println("Error while creating the edit button" + e.getMessage());
@@ -133,7 +171,10 @@ public class BookController {
             App.setRoot("primary");
         }
 
+        @FXML
+        private void toggleTheme() {
+            App.toggleTheme();
+        }
+
 }
-
-
 

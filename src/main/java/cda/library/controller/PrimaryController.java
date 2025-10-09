@@ -26,4 +26,14 @@ public class PrimaryController {
     private void switchToClients() throws IOException {
         App.setRoot("clients");
     }
+
+    @FXML
+    private void switchToLoans() throws IOException {
+        App.setRoot("loans");
+    }
+
+    @FXML
+    private void toggleTheme() {
+        App.toggleTheme();
+    }
 }

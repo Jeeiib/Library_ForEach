@@ -10,11 +10,6 @@ import javafx.beans.property.SimpleObjectProperty;
 import cda.library.dao.ClientDAO;
 import cda.library.App;
 import java.io.IOException;
-import javafx.scene.Node;
-import javafx.stage.Stage;
-import javafx.scene.Scene;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
 
 public class EditClientController {
 
@@ -38,12 +33,7 @@ public class EditClientController {
 
     @FXML
     void goBack(ActionEvent event) throws IOException {
-        FXMLLoader loader = new FXMLLoader(App.class.getResource("/cda/library/clients.fxml"));
-        Parent parent = loader.load();
-        Node node = (Node) event.getSource();
-        Stage stage = (Stage) node.getScene().getWindow();
-        stage.setScene(new Scene(parent));
-        stage.show();
+        App.setRoot("clients");
     }
 
     @FXML
@@ -54,15 +44,10 @@ public class EditClientController {
         updatedClient.setEmail(inputEmail.getText());
         updatedClient.setPhone(inputPhone.getText());
         updatedClient.setCreated_at(inputCreatedAt.getValue());
-        
+
         clientDAO.updateClient(client.get());
-        
-        FXMLLoader loader = new FXMLLoader(App.class.getResource("/cda/library/clients.fxml"));
-        Parent parent = loader.load();
-        Node node = (Node) event.getSource();
-        Stage stage = (Stage) node.getScene().getWindow();
-        stage.setScene(new Scene(parent));
-        stage.show();
+
+        App.setRoot("clients");
     }
 
     @FXML
@@ -81,5 +66,9 @@ public class EditClientController {
     public void setClient(Client client){
         this.client.set(client);
     }
-}
 
+    @FXML
+    private void toggleTheme() {
+        App.toggleTheme();
+    }
+}

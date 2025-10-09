@@ -18,11 +18,6 @@ import cda.library.dao.AuthorDAO;
 import cda.library.dao.EditorDAO;
 import cda.library.App;
 import java.io.IOException;
-import javafx.scene.Node;
-import javafx.stage.Stage;
-import javafx.scene.Scene;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
 
 public class EditBookController {
 
@@ -51,12 +46,7 @@ public class EditBookController {
     
         @FXML
         void goBack(ActionEvent event) throws IOException {
-            FXMLLoader loader = new FXMLLoader(App.class.getResource("/cda/library/books.fxml"));
-            Parent parent = loader.load();
-            Node node = (Node) event.getSource();
-            Stage stage = (Stage) node.getScene().getWindow();
-            stage.setScene(new Scene(parent));
-            stage.show();
+            App.setRoot("books");
         }
     
         @FXML
@@ -65,25 +55,20 @@ public class EditBookController {
             updatedBook.setTitle(inputTitle.getText());
             updatedBook.setRelease_date(inputReleaseDate.getValue());
             updatedBook.setIsAvailable(inputIsAvailable.isSelected());
-            
+
             Author selectedAuthor = inputAuthor.getValue();
             if (selectedAuthor != null) {
                 updatedBook.setAuthor(selectedAuthor.getId());
             }
-            
+
             Editor selectedEditor = inputEditor.getValue();
             if (selectedEditor != null) {
                 updatedBook.setEditor(selectedEditor.getId());
             }
-            
+
             bookDAO.updateBook(book.get());
-            
-            FXMLLoader loader = new FXMLLoader(App.class.getResource("/cda/library/books.fxml"));
-            Parent parent = loader.load();
-            Node node = (Node) event.getSource();
-            Stage stage = (Stage) node.getScene().getWindow();
-            stage.setScene(new Scene(parent));
-            stage.show();
+
+            App.setRoot("books");
         }
 
         @FXML
@@ -169,5 +154,9 @@ public class EditBookController {
     public void setBook(Book book){
         this.book.set(book);
     }
-}
 
+    @FXML
+    private void toggleTheme() {
+        App.toggleTheme();
+    }
+}

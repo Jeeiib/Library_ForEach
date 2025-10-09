@@ -48,6 +48,29 @@ public class EditorController {
     public void initialize() {
         colId.setCellValueFactory(cell -> new SimpleObjectProperty<Integer>(cell.getValue().getId()));
         colLabel.setCellValueFactory(cell -> new SimpleStringProperty(cell.getValue().getLabel()));
+        colLabel.setCellFactory(col -> new TableCell<Editor, String>() {
+            @Override
+            protected void updateItem(String item, boolean empty) {
+                super.updateItem(item, empty);
+                if (empty || item == null) {
+                    setText(null);
+                    setTooltip(null);
+                } else {
+                    String full = item;
+                    String shown = full;
+                    if (cda.library.App.isSmall() && full.length() > 24) {
+                        shown = full.substring(0, 21) + "…";
+                    }
+                    setText(shown);
+                    if (!shown.equals(full)) {
+                        javafx.scene.control.Tooltip tip = new javafx.scene.control.Tooltip(full);
+                        setTooltip(tip);
+                    } else {
+                        setTooltip(null);
+                    }
+                }
+            }
+        });
         colCreatedAt.setCellValueFactory(cell -> new SimpleObjectProperty<LocalDate>(cell.getValue().getCreated_at()));
 
         colActions.setCellFactory(cell -> new TableCell<Editor, Void>(){
@@ -55,19 +78,15 @@ public class EditorController {
             private final Button buttonDelete = new Button("Delete");
             private final HBox box = new HBox(10, buttonEdit, buttonDelete);
             {
+                buttonEdit.getStyleClass().add("action-button");
+                buttonDelete.getStyleClass().addAll("action-button", "action-button-delete");
                 buttonEdit.setOnAction(event -> {
                     int index = getIndex();
                     Editor editorToEdit = editorsTable.getItems().get(index);
                     try {
-                         FXMLLoader loader = new FXMLLoader(App.class.getResource("/cda/library/edit-editor.fxml"));
-                        Parent parent = loader.load();
-
+                        FXMLLoader loader = App.setRootWithController("edit-editor");
                         EditEditorController editEditorController = loader.getController();
                         editEditorController.setEditor(editorToEdit);
-                        Node node = (Node) event.getSource();
-                        Stage stage = (Stage) node.getScene().getWindow();
-                        stage.setScene(new Scene(parent));
-                        stage.show();
                     } catch (IOException e) {
                         System.err.println("Error while creating the edit button" + e.getMessage());
                     }
@@ -110,6 +129,11 @@ public class EditorController {
         @FXML
         private void goBackToMenu() throws IOException {
             App.setRoot("primary");
+        }
+
+        @FXML
+        private void toggleTheme() {
+            App.toggleTheme();
         }
 
 }

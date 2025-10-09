@@ -62,5 +62,9 @@ public class CreateClientController {
     private void goBack() throws IOException {
         App.setRoot("clients");
     }
-}
 
+    @FXML
+    private void toggleTheme() {
+        App.toggleTheme();
+    }
+}

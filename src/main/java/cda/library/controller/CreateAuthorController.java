@@ -61,4 +61,9 @@ public class CreateAuthorController {
     private void goBack() throws IOException {
         App.setRoot("authors");
     }
+
+    @FXML
+    private void toggleTheme() {
+        App.toggleTheme();
+    }
 }

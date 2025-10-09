@@ -21,7 +21,9 @@ import javafx.stage.Stage;
 import javafx.scene.Node;
 import javafx.scene.Scene;
 
+
 public class ClientController {
+
 
     @FXML
     private TableView<Client> clientsTable;
@@ -59,6 +61,29 @@ public class ClientController {
         colFirstname.setCellValueFactory(cell -> new SimpleStringProperty(cell.getValue().getFirstname()));
         colLastname.setCellValueFactory(cell -> new SimpleStringProperty(cell.getValue().getLastname()));
         colEmail.setCellValueFactory(cell -> new SimpleStringProperty(cell.getValue().getEmail()));
+        colEmail.setCellFactory(col -> new TableCell<Client, String>() {
+            @Override
+            protected void updateItem(String item, boolean empty) {
+                super.updateItem(item, empty);
+                if (empty || item == null) {
+                    setText(null);
+                    setTooltip(null);
+                } else {
+                    String full = item;
+                    String shown = full;
+                    if (cda.library.App.isSmall() && full.length() > 26) {
+                        shown = full.substring(0, 23) + "…";
+                    }
+                    setText(shown);
+                    if (!shown.equals(full)) {
+                        javafx.scene.control.Tooltip tip = new javafx.scene.control.Tooltip(full);
+                        setTooltip(tip);
+                    } else {
+                        setTooltip(null);
+                    }
+                }
+            }
+        });
         colPhone.setCellValueFactory(cell -> new SimpleStringProperty(cell.getValue().getPhone()));
         colCreatedAt.setCellValueFactory(cell -> new SimpleObjectProperty<LocalDate>(cell.getValue().getCreated_at()));
 
@@ -67,19 +92,15 @@ public class ClientController {
             private final Button buttonDelete = new Button("Delete");
             private final HBox box = new HBox(10, buttonEdit, buttonDelete);
             {
+                buttonEdit.getStyleClass().add("action-button");
+                buttonDelete.getStyleClass().addAll("action-button", "action-button-delete");
                 buttonEdit.setOnAction(event -> {
                     int index = getIndex();
                     Client clientToEdit = clientsTable.getItems().get(index);
                     try {
-                         FXMLLoader loader = new FXMLLoader(App.class.getResource("/cda/library/edit-client.fxml"));
-                        Parent parent = loader.load();
-
+                        FXMLLoader loader = App.setRootWithController("edit-client");
                         EditClientController editClientController = loader.getController();
                         editClientController.setClient(clientToEdit);
-                        Node node = (Node) event.getSource();
-                        Stage stage = (Stage) node.getScene().getWindow();
-                        stage.setScene(new Scene(parent));
-                        stage.show();
                     } catch (IOException e) {
                         System.err.println("Error while creating the edit button" + e.getMessage());
                     }
@@ -122,5 +143,8 @@ public class ClientController {
             App.setRoot("primary");
         }
 
+        @FXML
+        private void toggleTheme() {
+            App.toggleTheme();
+        }
 }
-

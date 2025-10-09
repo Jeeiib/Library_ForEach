@@ -35,6 +35,25 @@ public class BookDAO {
         return books;
     }
 
+    public List<Book> getAvailableBooks() {
+        List<Book> books = new ArrayList<>();
+        String sql = "SELECT id, title, release_date, isAvailable, author, editor FROM books WHERE isAvailable = 1;";
+        try (Statement stmt = connection.createStatement(); ResultSet rs = stmt.executeQuery(sql)) {
+            while (rs.next()) {
+                books.add(new Book(
+                        rs.getInt("id"),
+                        rs.getString("title"),
+                        rs.getDate("release_date") != null ? rs.getDate("release_date").toLocalDate() : null,
+                        rs.getBoolean("isAvailable"),
+                        rs.getInt("author"),
+                        rs.getInt("editor")));
+            }
+        } catch (SQLException e) {
+            System.err.println("Error retrieving available books: " + e.getMessage());
+        }
+        return books;
+    }
+
     public void addBook(Book book) {
         String sql = "INSERT INTO books (title, release_date, isAvailable, author, editor) VALUES (?, ?, ?, ?, ?);";
         try (PreparedStatement pstmt = connection.prepareStatement(sql)) {
@@ -89,4 +108,3 @@ public class BookDAO {
         }
     }
 }
-

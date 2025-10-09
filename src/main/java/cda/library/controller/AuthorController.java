@@ -66,19 +66,15 @@ public class AuthorController {
             private final Button buttonDelete = new Button("Delete");
             private final HBox box = new HBox(10, buttonEdit, buttonDelete);
             {
+                buttonEdit.getStyleClass().add("action-button");
+                buttonDelete.getStyleClass().addAll("action-button", "action-button-delete");
                 buttonEdit.setOnAction(event -> {
                     int index = getIndex();
                     Author authorToEdit = authorsTable.getItems().get(index);
                     try {
-                         FXMLLoader loader = new FXMLLoader(App.class.getResource("/cda/library/edit-author.fxml"));
-                        Parent parent = loader.load();
-
+                        FXMLLoader loader = App.setRootWithController("edit-author");
                         EditAuthorController editAuthorController = loader.getController();
                         editAuthorController.setAuthor(authorToEdit);
-                        Node node = (Node) event.getSource();
-                        Stage stage = (Stage) node.getScene().getWindow();
-                        stage.setScene(new Scene(parent));
-                        stage.show();
                     } catch (IOException e) {
                         System.out.println(e.getCause());
                         System.err.println("Error while creating the edit button" + e.getMessage());
@@ -125,6 +121,9 @@ public class AuthorController {
             App.setRoot("primary");
         }
 
+        @FXML
+        private void toggleTheme() {
+            App.toggleTheme();
+        }
+
 }
-
-
